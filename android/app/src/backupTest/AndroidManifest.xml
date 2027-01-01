@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <application android:name="com.segodnya.app.BackupTestApplication" android:label="@string/backup_test_name"
+        android:networkSecurityConfig="@xml/backup_test_network" tools:replace="android:label">
+        <activity android:name="com.segodnya.app.MainActivity"
+            android:label="@string/backup_test_name" tools:replace="android:label" />
+        <provider android:name="com.google.firebase.provider.FirebaseInitProvider" tools:node="remove" />
+    </application>
+</manifest>

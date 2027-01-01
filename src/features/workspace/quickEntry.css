@@ -1,0 +1,70 @@
+.quick-entry-trigger {
+  display: inline-flex;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-block-end: 8px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 650;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.quick-entry-trigger[hidden] { display: none; }
+.quick-entry-trigger::before { content: "+"; font-size: 23px; line-height: 1; }
+
+.quick-entry-dialog {
+  position: fixed;
+  inset: var(--segodnya-viewport-top, 0px) 0 auto;
+  margin: clamp(12px, 10vh, 85px) auto 0;
+  box-sizing: border-box;
+  inline-size: min(420px, calc(100vw - 24px - var(--segodnya-safe-left, 0px) - var(--segodnya-safe-right, 0px)));
+  max-block-size: calc(var(--segodnya-viewport-height, 100dvh) - clamp(12px, 10vh, 85px) - 12px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 16px 50px #0004;
+}
+
+.quick-entry-dialog::backdrop { background: #0007; }
+.quick-entry-dialog h2 { margin: 0 0 9px; font-size: 22px; line-height: 1.2; }
+.quick-entry-option,
+.quick-entry-cancel {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 48px;
+  margin-block-start: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--text);
+  background: var(--surface2);
+  cursor: pointer;
+}
+.quick-entry-option { text-align: start; }
+.quick-entry-option strong,
+.quick-entry-option span { display: block; overflow-wrap: anywhere; }
+.quick-entry-option span { margin-block-start: 2px; color: var(--muted); font-size: 14px; }
+.quick-entry-cancel { background: var(--surface); }
+.quick-entry-dialog button:focus-visible,
+.quick-entry-trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .quick-entry-dialog {
+    margin-block-start: max(10px, var(--segodnya-safe-top, 0px));
+    max-block-size: calc(var(--segodnya-viewport-height, 100dvh) - max(10px, var(--segodnya-safe-top, 0px)) - 10px - var(--segodnya-safe-bottom, 0px));
+  }
+}

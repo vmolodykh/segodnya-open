@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Сегодня</string>
+    <string name="title_activity_main">Сегодня</string>
+    <string name="package_name">com.segodnya.app</string>
+    <string name="custom_url_scheme">com.segodnya.app</string>
+</resources>

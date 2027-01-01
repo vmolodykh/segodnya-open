@@ -1,0 +1,56 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-auth-test
+dist-android-backup-test/
+dist-emulator
+dist-ssr
+*.local
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.firebase/
+
+# Android generated output and local credentials
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/local.properties
+**/google-services.json
+**/GoogleService-Info.plist
+**/signing.properties
+**/keystore.properties
+**/key.properties
+**/*.jks
+**/*.keystore
+*.apk
+*.aab
+release-files/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+/dist-diagnostic/
+**/.wrangler/
+**/.dev.vars
+**/.dev.vars.*
+
+# Local emulator-only configuration copied from .env.e2e.example
+/.env.e2e

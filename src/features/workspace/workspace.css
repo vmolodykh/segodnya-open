@@ -1,0 +1,23 @@
+/* Shared workspace geometry. Native safe-area variables remain owned by the inset bridge. */
+.release-banner{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:10px;background:var(--surface2);color:var(--text);border-bottom:1px solid var(--line);font-size:14px}.release-banner[hidden]{display:none}
+.shell { max-width: none; width: 100%; }
+.topbar, .layout, .sync-banner { max-width: none; }
+.layout { grid-template-columns: 190px minmax(0, 1fr); justify-content: stretch; }
+main { max-width: none; margin: 0; }
+.brand .version { display: inline-flex; align-items: center; font-size: 12px; }
+@media (max-width: 720px) {
+  .topbar .brand { display: flex; flex-shrink: 0; gap: 6px; }
+  .topbar .brand .logo { display: none; }
+  .topbar .brand-title { font-size: 16px; }
+  .topbar .brand .version { font-size: 12px; padding: 2px 4px; margin: 0; }
+  .topbar .top-actions { width: auto; flex: 1; min-width: 0; }
+  .topbar .cloud-btn { min-width: 44px; }
+  .layout { display: block; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) { display: grid; grid-template-columns: minmax(0,1fr) 44px 44px; gap: 2px; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) .top-actions { display: contents; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) .brand { grid-column: 1; grid-row: 1; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) #themeBtn { grid-column: 2; grid-row: 1; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) #settingsBtn { grid-column: 3; grid-row: 1; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) .cloud-btn { grid-column: 1/-1; grid-row: 2; width: 100%; display: flex; justify-content: flex-start; gap: 8px; min-height: 32px; height: auto; padding: 4px 0; }
+  .topbar:has(.cloud-btn:is(.syncing,.error,.offline)) #cloudText { display: inline!important; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+}

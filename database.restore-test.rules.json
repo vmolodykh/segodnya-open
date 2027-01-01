@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "segodnya": {
+      "v2": {
+        "users": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            "control": {
+              ".write": "auth != null && auth.uid === $uid && (( !data.exists() && newData.child('status').val() === 'active' && newData.child('epoch').val() === 1) || (data.child('status').val() === 'active' && newData.child('status').val() === 'restoring' && newData.child('epoch').val() === data.child('epoch').val() + 1 && newData.child('restoreId').isString()) || (data.child('status').val() === 'restoring' && newData.child('status').val() === 'restoring' && newData.child('epoch').val() === data.child('epoch').val() + 1 && newData.child('restoreId').isString()) || (data.child('status').val() === 'restoring' && newData.child('status').val() === 'active' && newData.child('epoch').val() === data.child('epoch').val() && newData.child('completedRestoreId').val() === data.child('restoreId').val()))"
+            },
+            "state": {
+              ".write": "auth != null && auth.uid === $uid && ((root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'active' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && !newData.child('restoreId').exists()) || (root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'restoring' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && newData.child('restoreId').val() === root.child('segodnya/v2/users').child($uid).child('control/restoreId').val()))"
+            },
+            "organizer": {
+              ".write": "auth != null && auth.uid === $uid && ((root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'active' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && !newData.child('restoreId').exists()) || (root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'restoring' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && newData.child('restoreId').val() === root.child('segodnya/v2/users').child($uid).child('control/restoreId').val()))"
+            },
+            "notificationSettings": {
+              "allEnabled": {
+                ".write": "auth != null && auth.uid === $uid && ((root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'active' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && !newData.child('restoreId').exists()) || (root.child('segodnya/v2/users').child($uid).child('control/status').val() === 'restoring' && newData.child('syncEpoch').val() === root.child('segodnya/v2/users').child($uid).child('control/epoch').val() && newData.child('restoreId').val() === root.child('segodnya/v2/users').child($uid).child('control/restoreId').val()))"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,127 @@
+.task-more-menu > .compact-task-command { display:none; }
+/* Presentation-only layout over the existing organizer, local and sync flows. */
+:root[data-theme="light"] {
+  --design-action: #24563f;
+  --design-on-action: #fff;
+  --design-secondary-text: #4d6053;
+}
+:root[data-theme="dark"] {
+  --design-action: #a9dcb8;
+  --design-on-action: #122b1e;
+  --design-secondary-text: #bdcbbf;
+}
+.today-design-head {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  align-items:center;
+  column-gap:12px;
+  margin-block-end:16px;
+}
+.today-design-heading { min-inline-size:0 }
+.today-design-heading h1 { margin:2px 0 0; font-size:clamp(26px,4vw,42px); line-height:1.13 }
+.today-design-heading #todayDate { color:var(--design-secondary-text); font-size:14px; font-weight:600 }
+#todayView .today-primary-add {
+  margin:0; padding:7px 12px; min-block-size:48px;
+  border-color:transparent; background:var(--design-action); color:var(--design-on-action);
+  font-size:15px; line-height:1.2; font-weight:700;
+}
+#todayView .today-primary-add:focus-visible { outline-offset:3px }
+#todayView .today-primary-add::before { font-size:21px }
+#todayView #todaySections:not([hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  gap:10px; align-items:start;
+}
+.today-design-plan, .today-design-side > .today-context-card, .today-design-side > .today-habits-card {
+  min-inline-size:0; border:1px solid var(--line); border-radius:14px;
+  background:var(--surface); padding:12px 14px;
+}
+.today-design-side { min-inline-size:0; display:grid; gap:10px; align-content:start }
+.today-design-side:has(> [hidden]):not(:has(> :not([hidden]))) { display:none }
+.today-design-side:empty { display:none }
+.today-design-side > .today-habits-card { margin:0 }
+.today-habits-card > details > summary {
+  min-block-size:44px; cursor:pointer; padding-block:10px; font-weight:650;
+}
+.today-habits-card .habit-today-count { margin-inline-start:8px }
+.today-habits-link, .today-context-link { min-block-size:44px; font-size:14px }
+.today-context-card h2 { margin:0; font-size:18px; line-height:1.3 }
+.today-context-card p { color:var(--design-secondary-text); margin:6px 0; overflow-wrap:anywhere }
+.today-context-card .today-context-title { color:var(--text); font-size:17px; font-weight:660 }
+#todayView .quick-add .plus { background:var(--surface2); color:var(--text); box-shadow:none }
+#todayView .empty-today-note, #allView .empty { color:var(--design-secondary-text) }
+:is(#todayView,#allView) .task-title { font-size:17px; line-height:1.37; overflow-wrap:anywhere }
+:is(#todayView,#allView) .task { margin-block:2px; }
+#calendarView :is(.calendar-day-list,.calendar-agenda) .calendar-event {
+  border-radius:8px; background:var(--surface);
+  margin-block:4px; padding-block:8px;
+}
+#calendarView .calendar-event-time { font-size:13px; color:var(--design-secondary-text); font-variant-numeric:tabular-nums }
+#calendarView .calendar-event-name { overflow-wrap:anywhere }
+@media(min-width:960px) {
+  #todayView { max-inline-size:1250px }
+  #todayView #todaySections:not([hidden]):has(.today-design-side > :not([hidden])) { grid-template-columns:minmax(0,1fr) minmax(218px, .42fr); gap:18px }
+  #allView, #calendarView { max-inline-size:1200px }
+}
+@media(max-width:720px) {
+  .today-design-head { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .today-design-heading { grid-column:1; grid-row:1 }
+  .today-design-head #toggleTodaySearch { grid-column:2; grid-row:1 }
+  #todayView .today-primary-add { grid-column:1 / -1; grid-row:2; justify-self:end }
+  .today-design-plan, .today-design-side > .today-context-card, .today-design-side > .today-habits-card { padding:9px 10px }
+  /* The leading check and trailing menu share the first text line.
+     Metadata wraps only between badges; no toolbar row on phones. */
+  :is(#todayView,#allView) .task { padding-block:3px; margin-block:0; align-items:start; }
+  :is(#todayView,#allView) .task .check { margin-block:0; min-width:44px; min-height:44px; }
+  :is(#todayView,#allView) .task-content {
+    display:grid; grid-template-columns:minmax(0,1fr) 44px;
+    align-items:start; min-inline-size:0; column-gap:4px;
+  }
+  :is(#todayView,#allView) .task-top { display:contents; }
+  :is(#todayView,#allView) .task-top > .task-body {
+    grid-area:1 / 1; min-block-size:44px; align-self:start; padding-block:10px;
+  }
+  :is(#todayView,#allView) .task-top > .task-rename { grid-area:1 / 1; box-sizing:border-box; }
+  :is(#todayView,#allView) .task-top > .task-inline-actions { grid-area:1 / 2 / 3; justify-self:end; gap:0; width:44px; }
+  :is(#todayView,#allView) .task-top > .task-inline-actions > :not(.task-more),
+  :is(#todayView,#allView) .task-top > .task-subtasks { display:none!important; }
+  :is(#todayView,#allView) .task-content:has(> .badges) .task-body { min-block-size:0; padding-block:3px 0; }
+  :is(#todayView,#allView) .task-content > .badges {
+    grid-area:2 / 1; margin:0 0 2px; gap:2px 4px; min-inline-size:0;
+  }
+  :is(#todayView,#allView) .task-content > .badges .badge {
+    max-inline-size:100%; white-space:nowrap; padding:2px 5px; line-height:1.15;
+  }
+  :is(#todayView,#allView) .task-content > .task-subtask-panel,
+  :is(#todayView,#allView) .task-content > .task-search-context { grid-column:1 / -1; min-inline-size:0; }
+  :is(#todayView,#allView) .task-more-menu > .compact-task-command { display:block; }
+  :root[data-theme="light"] :is(#todayView,#allView) .task-content .badge.overdue {
+    color:#972d36;
+    background:#fff2f3;
+    border-color:#ddb2b7;
+  }
+  #calendarView .calendar-mobile-dock { border-top:1px solid var(--line); background:var(--surface); padding-block:5px; }
+  #calendarView #calendarMobileNew { background:var(--design-action); color:var(--design-on-action) }
+  html body .mobile-nav .nav-btn :is(.nav-label-compact,span:last-child) {
+    font-size:12px; white-space:normal; line-height:1.12; overflow-wrap:normal; text-overflow:clip;
+  }
+  html body .mobile-nav .nav-btn[data-view="calendar"] .nav-label-compact {
+    font-size:11px; letter-spacing:-.2px; white-space:nowrap;
+  }
+  html body .mobile-nav .nav-btn { min-block-size:54px }
+}
+@media(max-width:345px) {
+  html body .mobile-nav .nav-btn :is(.nav-label-compact,span:last-child) { font-size:11px; letter-spacing:-.35px }
+  html body .mobile-nav .nav-btn[data-view="calendar"] .nav-label-compact { letter-spacing:-.4px }
+}
+#todayView .today-no-habits { margin:0 0 8px; font-size:14px; color:var(--design-secondary-text) }
+#todayView .web-download-welcome {
+  margin-block-start:12px; padding-block:14px; border-block-start:1px solid var(--line);
+  color:var(--design-secondary-text);
+}
+#todayView .guest-android-details > summary {
+  width:fit-content; display:list-item; padding:11px 4px;
+  min-block-size:44px; cursor:pointer; font-size:14px;
+}
+@media(min-width:721px) {
+  .rail .nav-btn { min-block-size:44px; font-size:14px; padding-inline:10px; }
+}

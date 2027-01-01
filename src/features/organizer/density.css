@@ -1,0 +1,148 @@
+/* Shared spacing for the organizer. Touch targets keep a separate minimum. */
+:root {
+  --compact-gap: 4px;
+  --compact-section: 10px;
+  --compact-control: 36px;
+  --compact-row: 42px;
+  --compact-step: 30px;
+}
+@media (max-width: 720px), (pointer: coarse) {
+  :root {
+    --compact-control: 44px;
+    --compact-row: 46px;
+    --compact-step: 44px;
+  }
+}
+
+.shell .layout { padding-block-start: var(--compact-section); }
+.layout .view-head { margin-block-end: 8px; }
+.layout .quick-add { margin-block-start: 6px; }
+.layout .section-head { margin-block: 12px 3px; }
+.layout .progress-row { margin-block-start: 4px; }
+.layout .completed { margin-block-start: 6px; }
+.layout .completed > summary { min-height: var(--compact-control); padding-block: 4px; }
+.layout .task[data-task] { min-height: var(--compact-row); padding-block: 1px; }
+.layout .task-top { align-items: center; min-height: var(--compact-control); }
+.layout .task .task-action,
+.layout .task .task-more > summary,
+.layout .task-top .task-subtasks > summary {
+  min-height: var(--compact-control);
+  height: var(--compact-control);
+}
+.layout .task .task-body { align-self: center; }
+.layout .task .check {
+  margin-block-start: 0;
+  align-self: start;
+  min-height: var(--compact-control);
+  height: var(--compact-control);
+}
+.layout .filters { margin-block: 4px; gap: var(--compact-gap); }
+.layout .filters .filter { min-height: var(--compact-control); padding-block: 4px; }
+.layout .category-toolbar { margin-block: 3px 5px; gap: var(--compact-gap); }
+.layout .category-chips { padding-block: 1px 2px; }
+
+.layout .task-subtask-panel { margin-block: 1px; }
+.layout .task-subtask-list { gap: 0; padding-block: 0; }
+.layout .task-subtask-panel .task-subtask {
+  grid-template-columns: 24px minmax(0, 1fr) var(--compact-step);
+  min-height: var(--compact-step);
+  padding-block: 0;
+  gap: var(--compact-gap);
+}
+.layout .task-subtask-panel .task-subtask-child { margin-inline-start: 10px; }
+.layout .task-subtask-more > summary { width: var(--compact-step); height: var(--compact-step); }
+.layout .task-subtask-panel > button {
+  min-height: var(--compact-control);
+  padding: 2px 5px;
+  background: none;
+  border-color: transparent;
+  color: var(--accent);
+  text-align: start;
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .layout .task-subtask-panel .task-subtask { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .layout .task-subtask input[type=checkbox] {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .layout .task-subtask input[type=checkbox]::before {
+    content: "";
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+  }
+  .layout .task-subtask input[type=checkbox]:checked::before { content: "✓"; background: var(--accent); color: var(--surface); }
+}
+
+#habitsView .habit-row { min-height: var(--compact-row); }
+#habitsView .habit-row button,
+#habitsView :is(.habit-date,.habit-segments) button,
+#habitsView .habit-week-table button { min-height: var(--compact-control); }
+#habitsView .habit-segments { padding: 1px; }
+#habitsView .habit-day-progress { margin-block: 4px; }
+#habitsView .habit-day-progress progress { height: 3px; }
+#habitsView .habit-trends { gap: 8px; }
+#habitsView .habit-trend-row { margin-block: 2px; }
+.habit-dialog form { gap: 5px; }
+.habit-dialog label { gap: 3px; }
+.habit-dialog .habit-editor-head { padding-block: 2px; }
+
+.layout .organizer-tools { margin-block: 5px; gap: var(--compact-gap); }
+.layout #noteList .organizer-note { padding-block: 1px; }
+.layout #noteList .organizer-note .note-preview { margin-block: 1px; }
+.layout #noteList .organizer-item-heading > .note-select,
+.layout #noteList .organizer-item-actions > .account-btn { min-height: var(--compact-control); height: auto; }
+.layout #noteEditor { row-gap: var(--compact-gap); }
+.layout #noteTitle { margin-block: 0; }
+.layout #noteBody { margin-block-start: 0; }
+
+.layout #reminderList .reminder-row { padding-block: 1px; min-height: calc(var(--compact-row) + 5px); gap: var(--compact-gap); }
+.layout #reminderList .organizer-actions { margin-block: 2px; }
+.layout .notification-diagnostics { margin-block-start: 5px; padding-block-start: 0; }
+.layout .notification-diagnostics summary { padding-block: 4px; }
+.layout .reminder-editor { margin-block: 7px; padding: 8px; }
+.layout .reminder-editor > input { margin-block-end: 6px; }
+.layout .organizer-grid { gap: 7px; }
+
+.layout .calendar-toolbar { gap: var(--compact-gap); margin-block: 4px 6px; }
+.layout .calendar-day-list { gap: 2px; }
+.layout .calendar-day-list .calendar-event { padding-block: 4px; }
+.calendar-event-dialog form { gap: 5px; }
+.calendar-event-dialog label { gap: 3px; }
+
+.layout .settings-accordion { margin-block-end: 4px; }
+.layout .settings-accordion > summary { min-height: var(--compact-control); padding-block: 4px; }
+.layout .settings-accordion > :is(div,section) { margin-block-end: 6px; }
+.layout .settings-accordion label { margin-block: 2px; }
+.layout .settings-section-title { margin-block-start: 12px; }
+.layout .settings-row { padding-block: 6px; }
+.layout .settings-details summary { min-height: var(--compact-control); padding-block: 4px; }
+.rail { gap: 3px; }
+.rail .nav-btn { min-height: var(--compact-control); padding-block: 4px; }
+.mobile-nav :is(.nav-btn,.sections-button) { min-height: 46px; }
+.navigation-dialog #sectionChoices { gap: 2px; margin-block: 5px; }
+.navigation-dialog #quickSectionSlots { gap: 5px; margin-block: 5px; }
+.organizer-more button { margin-block: 3px; }
+
+.layout #noteList .note-select,
+.layout #reminderList .reminder-open {
+  display: block;
+  min-height: var(--compact-control);
+  padding: 3px 0;
+}
+.layout #reminderList .reminder-row-detail {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.layout #noteList .note-preview { font-weight: 400; }
+.layout #reminderList .reminder-date-group > h2 { margin-block: 8px 2px; }
