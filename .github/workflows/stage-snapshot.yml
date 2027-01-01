@@ -25,8 +25,8 @@ jobs:
           packages: platform-tools platforms;android-36 build-tools;36.0.0
       - name: Verify the exact archive
         run: |
-          echo "dad1474d4e792beded52cb943dda4066bd4309651e5fef310b61afb8f6885071  segodnya-source-review.zip" | sha256sum -c -
-          unzip -q segodnya-source-review.zip -d snapshot
+          echo "f5a96c61a8027a19f6bf239887b192c2db1f04ba5937c70b39d89332d3867653 segodnya-source-v2.zip" | sha256sum -c -
+          unzip -q segodnya-source-v2.zip -d snapshot
       - name: Verify web and Android
         working-directory: snapshot
         run: |
@@ -46,10 +46,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Stage browsable source on a dedicated branch
         run: |
-          echo "dad1474d4e792beded52cb943dda4066bd4309651e5fef310b61afb8f6885071  segodnya-source-review.zip" | sha256sum -c -
-          cp segodnya-source-review.zip "$RUNNER_TEMP/segodnya.zip"
+          echo "f5a96c61a8027a19f6bf239887b192c2db1f04ba5937c70b39d89332d3867653 segodnya-source-v2.zip" | sha256sum -c -
+          cp segodnya-source-v2.zip "$RUNNER_TEMP/segodnya.zip"
           git switch --orphan source-review
-          unzip -q "$RUNNER_TEMP/segodnya.zip"
+          unzip -q "$RUNNER_TEMP/segodnya.zip" -x '.github/workflows/*'
           git add -A
-          git -c user.name=github-actions -c user.email=github-actions[bot]@users.noreply.github.com commit -m "Import verified isolated Segodnya 1.1.16 source"
+          git -c user.name=github-actions -c 'user.email=github-actions[bot]@users.noreply.github.com' commit -m "Import verified isolated Segodnya 1.1.16 source"
           git push origin HEAD:refs/heads/source-review
