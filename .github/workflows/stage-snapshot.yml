@@ -20,6 +20,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-36 build-tools;36.0.0
       - name: Verify the exact archive
         run: |
           echo "dad1474d4e792beded52cb943dda4066bd4309651e5fef310b61afb8f6885071  segodnya-source-review.zip" | sha256sum -c -
@@ -31,7 +34,6 @@ jobs:
           npm run verify
           npx playwright install --with-deps chromium
           npx playwright test --config playwright.segodnya.config.ts calendar-mobile.spec.ts quick-entry.spec.ts
-          sdkmanager "platforms;android-36"
           npm run android:sync
           cd android
           ./gradlew --no-daemon assembleDebug testDebugUnitTest
